@@ -1,0 +1,25 @@
+{
+    "name": "Crew Member",
+    "module": "Workers",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "worker",
+            "fieldtype": "Link",
+            "label": "Worker",
+            "options": "Highway Worker",
+            "reqd": 1
+        },
+        {
+            "fieldname": "role_in_crew",
+            "fieldtype": "Data",
+            "label": "Role in Crew"
+        }
+    ],
+    "autoname": "hash",
+    "naming_rule": "Random",
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "istable": 1
+}

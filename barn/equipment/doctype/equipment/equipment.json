@@ -1,0 +1,102 @@
+{
+    "name": "Equipment",
+    "module": "Equipment",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "equipment_name",
+            "fieldtype": "Data",
+            "label": "Equipment Name",
+            "reqd": 1
+        },
+        {
+            "fieldname": "type",
+            "fieldtype": "Select",
+            "label": "Type",
+            "options": "Truck\nPickup\nTractor\nLoader\nPlow Truck\nGrader\nMower\nTrailer\nOther",
+            "reqd": 1
+        },
+        {
+            "fieldname": "make",
+            "fieldtype": "Data",
+            "label": "Make"
+        },
+        {
+            "fieldname": "model",
+            "fieldtype": "Data",
+            "label": "Model"
+        },
+        {
+            "fieldname": "serial_number",
+            "fieldtype": "Data",
+            "label": "Serial Number"
+        },
+        {
+            "fieldname": "year",
+            "fieldtype": "Int",
+            "label": "Year"
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "Status",
+            "options": "Active\nMaintenance\nRetired",
+            "default": "Active"
+        },
+        {
+            "fieldname": "assigned_to",
+            "fieldtype": "Link",
+            "label": "Assigned To",
+            "options": "Highway Worker"
+        },
+        {
+            "fieldname": "hourly_rate",
+            "fieldtype": "Currency",
+            "label": "Hourly Rate"
+        },
+        {
+            "fieldname": "purchase_date",
+            "fieldtype": "Date",
+            "label": "Purchase Date"
+        },
+        {
+            "fieldname": "purchase_cost",
+            "fieldtype": "Currency",
+            "label": "Purchase Cost"
+        },
+        {
+            "fieldname": "notes",
+            "fieldtype": "Small Text",
+            "label": "Notes"
+        }
+    ],
+    "autoname": "format:EQ-{#####}",
+    "naming_rule": "Expression",
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Highway Supervisor",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Highway Finance",
+            "read": 1
+        },
+        {
+            "role": "Highway Worker",
+            "read": 1
+        }
+    ]
+}

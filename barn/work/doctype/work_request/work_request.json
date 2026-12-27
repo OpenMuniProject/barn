@@ -1,0 +1,108 @@
+{
+    "name": "Work Request",
+    "module": "Work",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "source",
+            "fieldtype": "Select",
+            "label": "Source",
+            "options": "Citizen Call\nOnline Portal\nStaff\nInspection",
+            "default": "Citizen Call"
+        },
+        {
+            "fieldname": "requester_name",
+            "fieldtype": "Data",
+            "label": "Requester Name"
+        },
+        {
+            "fieldname": "requester_phone",
+            "fieldtype": "Data",
+            "label": "Requester Phone"
+        },
+        {
+            "fieldname": "road",
+            "fieldtype": "Link",
+            "label": "Road",
+            "options": "Road"
+        },
+        {
+            "fieldname": "segment",
+            "fieldtype": "Link",
+            "label": "Segment",
+            "options": "Road Segment"
+        },
+        {
+            "fieldname": "location_desc",
+            "fieldtype": "Data",
+            "label": "Location Description"
+        },
+        {
+            "fieldname": "category",
+            "fieldtype": "Select",
+            "label": "Category",
+            "options": "Pothole\nDrainage\nSign\nSignal\nSidewalk\nVegetation\nSnow\nOther"
+        },
+        {
+            "fieldname": "priority",
+            "fieldtype": "Select",
+            "label": "Priority",
+            "options": "Low\nMedium\nHigh\nEmergency",
+            "default": "Medium"
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "Status",
+            "options": "Open\nAssigned\nIn Progress\nResolved\nRejected",
+            "default": "Open"
+        },
+        {
+            "fieldname": "description",
+            "fieldtype": "Small Text",
+            "label": "Description"
+        },
+        {
+            "fieldname": "assigned_to",
+            "fieldtype": "Link",
+            "label": "Assigned To",
+            "options": "Highway Worker"
+        },
+        {
+            "fieldname": "work_order",
+            "fieldtype": "Link",
+            "label": "Work Order",
+            "options": "Work Order",
+            "read_only": 1
+        }
+    ],
+    "autoname": "format:WR-{#####}",
+    "naming_rule": "Expression",
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Highway Supervisor",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Highway Finance",
+            "read": 1
+        },
+        {
+            "role": "Highway Worker",
+            "read": 1
+        }
+    ]
+}

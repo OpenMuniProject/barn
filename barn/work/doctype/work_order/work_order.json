@@ -1,0 +1,157 @@
+{
+    "name": "Work Order",
+    "module": "Work",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "title",
+            "fieldtype": "Data",
+            "label": "Title",
+            "reqd": 1
+        },
+        {
+            "fieldname": "category",
+            "fieldtype": "Select",
+            "label": "Category",
+            "options": "Preventive Maintenance\nRepair\nRehabilitation\nStructural Improvement\nSnow and Ice\nInspection Follow-up\nOther"
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "Status",
+            "options": "Open\nIn Progress\nCompleted\nCancelled",
+            "default": "Open"
+        },
+        {
+            "fieldname": "priority",
+            "fieldtype": "Select",
+            "label": "Priority",
+            "options": "Low\nMedium\nHigh\nEmergency",
+            "default": "Medium"
+        },
+        {
+            "fieldname": "road",
+            "fieldtype": "Link",
+            "label": "Road",
+            "options": "Road"
+        },
+        {
+            "fieldname": "segment",
+            "fieldtype": "Link",
+            "label": "Segment",
+            "options": "Road Segment"
+        },
+        {
+            "fieldname": "crew",
+            "fieldtype": "Link",
+            "label": "Crew",
+            "options": "Crew"
+        },
+        {
+            "fieldname": "work_plan",
+            "fieldtype": "Link",
+            "label": "Work Plan",
+            "options": "Work Plan"
+        },
+        {
+            "fieldname": "work_request",
+            "fieldtype": "Link",
+            "label": "Work Request",
+            "options": "Work Request",
+            "read_only": 1
+        },
+        {
+            "fieldname": "maintenance_visit",
+            "fieldtype": "Link",
+            "label": "Maintenance Visit",
+            "options": "Maintenance Visit",
+            "read_only": 1
+        },
+        {
+            "fieldname": "planned_start",
+            "fieldtype": "Date",
+            "label": "Planned Start"
+        },
+        {
+            "fieldname": "planned_end",
+            "fieldtype": "Date",
+            "label": "Planned End"
+        },
+        {
+            "fieldname": "completed_on",
+            "fieldtype": "Date",
+            "label": "Completed On"
+        },
+        {
+            "fieldname": "description",
+            "fieldtype": "Small Text",
+            "label": "Description"
+        },
+        {
+            "fieldname": "labor_cost",
+            "fieldtype": "Currency",
+            "label": "Labor Cost",
+            "read_only": 1
+        },
+        {
+            "fieldname": "material_cost",
+            "fieldtype": "Currency",
+            "label": "Material Cost",
+            "read_only": 1
+        },
+        {
+            "fieldname": "equipment_cost",
+            "fieldtype": "Currency",
+            "label": "Equipment Cost",
+            "read_only": 1
+        },
+        {
+            "fieldname": "contractor_cost",
+            "fieldtype": "Currency",
+            "label": "Contractor Cost",
+            "read_only": 1
+        },
+        {
+            "fieldname": "total_cost",
+            "fieldtype": "Currency",
+            "label": "Total Cost",
+            "read_only": 1
+        },
+        {
+            "fieldname": "cost_entries",
+            "fieldtype": "Table",
+            "label": "Cost Entries",
+            "options": "Work Order Cost Entry"
+        }
+    ],
+    "autoname": "format:WO-{#####}",
+    "naming_rule": "Expression",
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "track_changes": 1,
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Highway Supervisor",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Highway Finance",
+            "read": 1
+        },
+        {
+            "role": "Highway Worker",
+            "read": 1
+        }
+    ]
+}

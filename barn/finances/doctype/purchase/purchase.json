@@ -1,0 +1,89 @@
+{
+    "name": "Purchase",
+    "module": "Finances",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "vendor",
+            "fieldtype": "Data",
+            "label": "Vendor",
+            "reqd": 1
+        },
+        {
+            "fieldname": "description",
+            "fieldtype": "Data",
+            "label": "Description",
+            "reqd": 1
+        },
+        {
+            "fieldname": "quantity",
+            "fieldtype": "Float",
+            "label": "Quantity"
+        },
+        {
+            "fieldname": "unit_cost",
+            "fieldtype": "Currency",
+            "label": "Unit Cost"
+        },
+        {
+            "fieldname": "total_amount",
+            "fieldtype": "Currency",
+            "label": "Total Amount",
+            "read_only": 1
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "Status",
+            "options": "Draft\nOrdered\nReceived\nPaid\nCancelled",
+            "default": "Draft"
+        },
+        {
+            "fieldname": "date_ordered",
+            "fieldtype": "Date",
+            "label": "Date Ordered"
+        },
+        {
+            "fieldname": "date_received",
+            "fieldtype": "Date",
+            "label": "Date Received"
+        },
+        {
+            "fieldname": "grant",
+            "fieldtype": "Link",
+            "label": "Grant",
+            "options": "Grant"
+        },
+        {
+            "fieldname": "work_order",
+            "fieldtype": "Link",
+            "label": "Work Order",
+            "options": "Work Order"
+        }
+    ],
+    "autoname": "format:PUR-{#####}",
+    "naming_rule": "Expression",
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Highway Finance",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Highway Supervisor",
+            "read": 1
+        }
+    ]
+}

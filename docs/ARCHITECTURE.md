@@ -1,6 +1,7 @@
-# OpenMuniProject — Architecture Plan
+# OpenMuniProject — Barn Architecture
 
-Status: scaffold stage. DocType schemas are proposed, not yet implemented.
+Status: implemented (v0.1). 20 DocTypes across 7 modules, migrate clean on
+`barn.localhost`, demo data seeded, scheduler + conversion workflows tested.
 
 ## Organization
 
@@ -60,9 +61,36 @@ Tracks everything a town highway department needs:
    - `Expense` — department expenses
    - `Grant` — funding sources and allocations
 
+### Implemented (v0.1)
+
+All DocTypes above exist with naming series, permissions and controllers:
+
+- Roles: `Highway Supervisor` (full), `Highway Worker` (read ops; write
+  requests/visits/fuel/service logs), `Highway Finance` (finances full,
+  ops read).
+- `WorkOrder` rolls up `Work Order Cost Entry` rows into labor/material/
+  equipment/contractor and `total_cost` on validate.
+- `Work Request` → `convert_to_work_order()` (whitelisted) creates the WO,
+  links it and sets the request to Assigned.
+- `Maintenance Schedule` + daily scheduler (`barn.tasks.daily`): due active
+  schedules with `auto_create_work_order` produce a Planned `Maintenance
+  Visit` + `Work Order`, then `next_due` advances one frequency step.
+- Completing a `Maintenance Visit` auto-creates its WO if the schedule asks
+  for one, and advances `next_due`.
+- `Purchase` computes `total_amount` from quantity × unit cost.
+
+### Market research inputs (Dec 2026)
+
+Reviewed NovoGov, Cloudpermit, AssetIntel WorkX, Roadwurx, eWorkOrders,
+Autori and DeciCore. Patterns adopted: condition scores on roads/segments
+(PASER-style 1-10), work requests as the 311-style intake, inspections that
+reference findings, per-WO labor/equipment/material cost capture, fuel logs
+and service logs per equipment, crew scheduling, grant tracking. Patterns
+deliberately deferred: GIS/map integration, mobile field app, materials
+inventory, telematics.
+
 ### Open decisions
 
-- DocType field-level schema, naming series, and permissions per role
-  (highway supervisor, worker, clerk, finance)
-- Which apps come next and the shared-entity design (municipality record)
-- Calendar/scheduling UI vs. standard Frappe list views
+- Shared-entity design (municipality record) for org-level integration
+- Dashboards/reports (cost per road, planned vs actual, grant burn-down)
+- Which apps come next (permits, utilities)

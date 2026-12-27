@@ -1,0 +1,103 @@
+{
+    "name": "Asset",
+    "module": "Assets",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "asset_name",
+            "fieldtype": "Data",
+            "label": "Asset Name",
+            "reqd": 1
+        },
+        {
+            "fieldname": "category",
+            "fieldtype": "Select",
+            "label": "Category",
+            "options": "Sign\nStreet Light\nTraffic Signal\nCatch Basin\nCulvert\nDrainage Ditch\nBridge\nGuardrail\nHydrant\nTree\nOther",
+            "reqd": 1
+        },
+        {
+            "fieldname": "road",
+            "fieldtype": "Link",
+            "label": "Road",
+            "options": "Road"
+        },
+        {
+            "fieldname": "segment",
+            "fieldtype": "Link",
+            "label": "Segment",
+            "options": "Road Segment"
+        },
+        {
+            "fieldname": "location_desc",
+            "fieldtype": "Data",
+            "label": "Location Description"
+        },
+        {
+            "fieldname": "condition_rating",
+            "fieldtype": "Int",
+            "label": "Condition Rating (1-10)"
+        },
+        {
+            "fieldname": "installed_date",
+            "fieldtype": "Date",
+            "label": "Installed Date"
+        },
+        {
+            "fieldname": "replacement_cost",
+            "fieldtype": "Currency",
+            "label": "Replacement Cost"
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "Status",
+            "options": "Active\nMaintenance\nRetired",
+            "default": "Active"
+        },
+        {
+            "fieldname": "latitude",
+            "fieldtype": "Float",
+            "label": "Latitude"
+        },
+        {
+            "fieldname": "longitude",
+            "fieldtype": "Float",
+            "label": "Longitude"
+        },
+        {
+            "fieldname": "notes",
+            "fieldtype": "Small Text",
+            "label": "Notes"
+        }
+    ],
+    "autoname": "format:AST-{#####}",
+    "naming_rule": "Expression",
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Highway Supervisor",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Highway Finance",
+            "read": 1
+        },
+        {
+            "role": "Highway Worker",
+            "read": 1
+        }
+    ]
+}

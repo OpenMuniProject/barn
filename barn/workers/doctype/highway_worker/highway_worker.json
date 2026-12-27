@@ -1,0 +1,81 @@
+{
+    "name": "Highway Worker",
+    "module": "Workers",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "worker_name",
+            "fieldtype": "Data",
+            "label": "Worker Name",
+            "reqd": 1
+        },
+        {
+            "fieldname": "designation",
+            "fieldtype": "Select",
+            "label": "Designation",
+            "options": "Laborer\nEquipment Operator\nForeman\nHighway Superintendent\nClerk\nOther"
+        },
+        {
+            "fieldname": "crew",
+            "fieldtype": "Link",
+            "label": "Crew",
+            "options": "Crew"
+        },
+        {
+            "fieldname": "phone",
+            "fieldtype": "Data",
+            "label": "Phone"
+        },
+        {
+            "fieldname": "email",
+            "fieldtype": "Data",
+            "label": "Email"
+        },
+        {
+            "fieldname": "hire_date",
+            "fieldtype": "Date",
+            "label": "Hire Date"
+        },
+        {
+            "fieldname": "hourly_rate",
+            "fieldtype": "Currency",
+            "label": "Hourly Rate"
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "Status",
+            "options": "Active\nInactive",
+            "default": "Active"
+        }
+    ],
+    "autoname": "format:HW-{#####}",
+    "naming_rule": "Expression",
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Highway Supervisor",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Highway Finance",
+            "read": 1
+        },
+        {
+            "role": "Highway Worker",
+            "read": 1
+        }
+    ]
+}

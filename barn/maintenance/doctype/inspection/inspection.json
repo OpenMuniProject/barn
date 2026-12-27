@@ -1,0 +1,88 @@
+{
+    "name": "Inspection",
+    "module": "Maintenance",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "road",
+            "fieldtype": "Link",
+            "label": "Road",
+            "options": "Road"
+        },
+        {
+            "fieldname": "segment",
+            "fieldtype": "Link",
+            "label": "Segment",
+            "options": "Road Segment"
+        },
+        {
+            "fieldname": "asset",
+            "fieldtype": "Link",
+            "label": "Asset",
+            "options": "Asset"
+        },
+        {
+            "fieldname": "inspector",
+            "fieldtype": "Link",
+            "label": "Inspector",
+            "options": "Highway Worker"
+        },
+        {
+            "fieldname": "date",
+            "fieldtype": "Date",
+            "label": "Date",
+            "reqd": 1
+        },
+        {
+            "fieldname": "inspection_type",
+            "fieldtype": "Select",
+            "label": "Inspection Type",
+            "options": "Routine\nAnnual\nPost-Storm\nPre-Winter"
+        },
+        {
+            "fieldname": "condition_rating",
+            "fieldtype": "Int",
+            "label": "Condition Rating (1-10)"
+        },
+        {
+            "fieldname": "findings",
+            "fieldtype": "Small Text",
+            "label": "Findings"
+        },
+        {
+            "fieldname": "work_request",
+            "fieldtype": "Link",
+            "label": "Work Request",
+            "options": "Work Request"
+        }
+    ],
+    "autoname": "format:INSP-{#####}",
+    "naming_rule": "Expression",
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Highway Supervisor",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Highway Finance",
+            "read": 1
+        },
+        {
+            "role": "Highway Worker",
+            "read": 1
+        }
+    ]
+}

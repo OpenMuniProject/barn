@@ -1,0 +1,73 @@
+{
+    "name": "Equipment Service Log",
+    "module": "Equipment",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "equipment",
+            "fieldtype": "Link",
+            "label": "Equipment",
+            "options": "Equipment",
+            "reqd": 1
+        },
+        {
+            "fieldname": "date",
+            "fieldtype": "Date",
+            "label": "Date",
+            "reqd": 1
+        },
+        {
+            "fieldname": "service_type",
+            "fieldtype": "Select",
+            "label": "Service Type",
+            "options": "Oil Change\nTires\nHydraulics\nAnnual Inspection\nRepair\nOther"
+        },
+        {
+            "fieldname": "description",
+            "fieldtype": "Small Text",
+            "label": "Description"
+        },
+        {
+            "fieldname": "cost",
+            "fieldtype": "Currency",
+            "label": "Cost"
+        },
+        {
+            "fieldname": "meter_reading",
+            "fieldtype": "Float",
+            "label": "Meter Reading (hours/odometer)"
+        },
+        {
+            "fieldname": "performed_by",
+            "fieldtype": "Data",
+            "label": "Performed By"
+        }
+    ],
+    "autoname": "format:ESL-{#####}",
+    "naming_rule": "Expression",
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Highway Supervisor",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Highway Worker",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        }
+    ]
+}

@@ -1,0 +1,73 @@
+{
+    "name": "Maintenance Visit",
+    "module": "Maintenance",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "schedule",
+            "fieldtype": "Link",
+            "label": "Schedule",
+            "options": "Maintenance Schedule",
+            "reqd": 1
+        },
+        {
+            "fieldname": "date",
+            "fieldtype": "Date",
+            "label": "Date",
+            "reqd": 1
+        },
+        {
+            "fieldname": "crew",
+            "fieldtype": "Link",
+            "label": "Crew",
+            "options": "Crew"
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "Status",
+            "options": "Planned\nIn Progress\nCompleted\nSkipped",
+            "default": "Planned"
+        },
+        {
+            "fieldname": "work_order",
+            "fieldtype": "Link",
+            "label": "Work Order",
+            "options": "Work Order"
+        },
+        {
+            "fieldname": "summary",
+            "fieldtype": "Small Text",
+            "label": "Summary"
+        }
+    ],
+    "autoname": "format:MV-{#####}",
+    "naming_rule": "Expression",
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Highway Supervisor",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Highway Finance",
+            "read": 1
+        },
+        {
+            "role": "Highway Worker",
+            "read": 1
+        }
+    ]
+}

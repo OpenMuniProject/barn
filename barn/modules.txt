@@ -1,1 +1,7 @@
-Barn
+Roads
+Assets
+Equipment
+Workers
+Maintenance
+Work
+Finances

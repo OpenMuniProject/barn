@@ -1,0 +1,98 @@
+{
+    "name": "Maintenance Schedule",
+    "module": "Maintenance",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "schedule_name",
+            "fieldtype": "Data",
+            "label": "Schedule Name",
+            "reqd": 1
+        },
+        {
+            "fieldname": "maintenance_type",
+            "fieldtype": "Select",
+            "label": "Maintenance Type",
+            "options": "Mowing\nSnow Removal\nCulvert Cleaning\nSign Repair\nPavement Patching\nStorm Drain Cleaning\nVegetation Control\nInspection\nOther",
+            "reqd": 1
+        },
+        {
+            "fieldname": "frequency",
+            "fieldtype": "Select",
+            "label": "Frequency",
+            "options": "Weekly\nMonthly\nQuarterly\nSemi-Annual\nAnnual",
+            "reqd": 1
+        },
+        {
+            "fieldname": "road",
+            "fieldtype": "Link",
+            "label": "Road",
+            "options": "Road"
+        },
+        {
+            "fieldname": "asset",
+            "fieldtype": "Link",
+            "label": "Asset",
+            "options": "Asset"
+        },
+        {
+            "fieldname": "equipment",
+            "fieldtype": "Link",
+            "label": "Equipment",
+            "options": "Equipment"
+        },
+        {
+            "fieldname": "crew",
+            "fieldtype": "Link",
+            "label": "Crew",
+            "options": "Crew"
+        },
+        {
+            "fieldname": "next_due",
+            "fieldtype": "Date",
+            "label": "Next Due"
+        },
+        {
+            "fieldname": "auto_create_work_order",
+            "fieldtype": "Check",
+            "label": "Auto-create Work Order When Due"
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "Status",
+            "options": "Active\nPaused",
+            "default": "Active"
+        }
+    ],
+    "autoname": "format:MDS-{#####}",
+    "naming_rule": "Expression",
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "track_changes": 1,
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Highway Supervisor",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Highway Finance",
+            "read": 1
+        },
+        {
+            "role": "Highway Worker",
+            "read": 1
+        }
+    ]
+}

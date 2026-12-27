@@ -1,0 +1,41 @@
+{
+    "name": "Work Order Cost Entry",
+    "module": "Work",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "entry_type",
+            "fieldtype": "Select",
+            "label": "Type",
+            "options": "Labor\nMaterial\nEquipment\nContractor",
+            "reqd": 1
+        },
+        {
+            "fieldname": "description",
+            "fieldtype": "Data",
+            "label": "Description"
+        },
+        {
+            "fieldname": "quantity",
+            "fieldtype": "Float",
+            "label": "Quantity"
+        },
+        {
+            "fieldname": "rate",
+            "fieldtype": "Currency",
+            "label": "Rate"
+        },
+        {
+            "fieldname": "amount",
+            "fieldtype": "Currency",
+            "label": "Amount",
+            "read_only": 1
+        }
+    ],
+    "autoname": "hash",
+    "naming_rule": "Random",
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "istable": 1
+}

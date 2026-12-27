@@ -1,0 +1,73 @@
+{
+    "name": "Expense",
+    "module": "Finances",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "category",
+            "fieldtype": "Select",
+            "label": "Category",
+            "options": "Materials\nFuel\nEquipment Repair\nContract Services\nTools\nTraining\nOther",
+            "reqd": 1
+        },
+        {
+            "fieldname": "vendor",
+            "fieldtype": "Data",
+            "label": "Vendor"
+        },
+        {
+            "fieldname": "amount",
+            "fieldtype": "Currency",
+            "label": "Amount",
+            "reqd": 1
+        },
+        {
+            "fieldname": "expense_date",
+            "fieldtype": "Date",
+            "label": "Expense Date",
+            "reqd": 1
+        },
+        {
+            "fieldname": "description",
+            "fieldtype": "Small Text",
+            "label": "Description"
+        },
+        {
+            "fieldname": "grant",
+            "fieldtype": "Link",
+            "label": "Grant",
+            "options": "Grant"
+        },
+        {
+            "fieldname": "work_order",
+            "fieldtype": "Link",
+            "label": "Work Order",
+            "options": "Work Order"
+        }
+    ],
+    "autoname": "format:EXP-{#####}",
+    "naming_rule": "Expression",
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Highway Finance",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Highway Supervisor",
+            "read": 1
+        }
+    ]
+}

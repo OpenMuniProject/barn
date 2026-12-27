@@ -170,13 +170,11 @@ app_license = "mit"
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"barn.tasks.all"
-# 	],
-# 	"daily": [
-# 		"barn.tasks.daily"
-# 	],
+scheduler_events = {
+	"daily": [
+		"barn.tasks.daily"
+	],
+}
 # 	"hourly": [
 # 		"barn.tasks.hourly"
 # 	],
