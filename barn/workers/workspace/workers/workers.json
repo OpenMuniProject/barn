@@ -1,0 +1,61 @@
+{
+ "charts": [],
+ "content": "[]",
+ "creation": "2026-12-26 18:18:34.539971",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "users",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "Workers",
+ "link_type": "DocType",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Highway Worker",
+   "link_count": 0,
+   "link_to": "Highway Worker",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Crew",
+   "link_count": 0,
+   "link_to": "Crew",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Worker Schedule",
+   "link_count": 0,
+   "link_to": "Worker Schedule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-26 18:18:34.539971",
+ "modified_by": "Administrator",
+ "module": "Workers",
+ "name": "Workers",
+ "number_cards": [],
+ "owner": "Administrator",
+ "public": 0,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 0.0,
+ "shortcuts": [],
+ "standard": 1,
+ "title": "Workers",
+ "type": "Workspace"
+}

@@ -1,0 +1,41 @@
+{
+ "charts": [],
+ "content": "[]",
+ "creation": "2026-12-26 18:18:34.516101",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "package",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "Assets",
+ "link_type": "DocType",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Asset",
+   "link_count": 0,
+   "link_to": "Asset",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-26 18:18:34.516101",
+ "modified_by": "Administrator",
+ "module": "Assets",
+ "name": "Assets",
+ "number_cards": [],
+ "owner": "Administrator",
+ "public": 0,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 0.0,
+ "shortcuts": [],
+ "standard": 1,
+ "title": "Assets",
+ "type": "Workspace"
+}
