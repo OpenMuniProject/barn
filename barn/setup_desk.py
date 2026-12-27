@@ -31,14 +31,15 @@ def setup_desk():
                 "links": [{"link_type": "DocType", "link_to": d, "label": d} for d in doctypes],
             }).insert(ignore_permissions=True)
 
-    if not frappe.db.exists("Dock", "barn"):
-        frappe.get_doc({
-            "doctype": "Dock", "app": "barn", "standard": 1,
-            "items": [
-                {"link_type": "Sidebar", "link_to": label, "icon": icon + "-soft", "title": label}
-                for label, _module, icon, _dts in WORKSPACES
-            ],
-        }).insert(ignore_permissions=True)
+    dock_items = [
+        {"link_type": "Workspace", "link_to": label, "icon": icon + "-soft", "title": label}
+        for label, _module, icon, _dts in WORKSPACES
+    ]
+    if frappe.db.exists("Dock", "barn"):
+        frappe.delete_doc("Dock", "barn", ignore_permissions=True, force=True)
+    frappe.get_doc({
+        "doctype": "Dock", "app": "barn", "standard": 1, "items": dock_items,
+    }).insert(ignore_permissions=True)
 
     # git-carried export (Manage Dock -> Export to App equivalent)
     dock = frappe.get_doc("Dock", "barn").as_dict()
