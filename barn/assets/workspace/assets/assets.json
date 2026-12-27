@@ -1,7 +1,7 @@
 {
  "charts": [],
  "content": "[]",
- "creation": "2026-12-26 18:18:34.516101",
+ "creation": "2026-12-26 18:34:50.365696",
  "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
@@ -15,6 +15,7 @@
  "links": [
   {
    "hidden": 0,
+   "icon": "package",
    "is_query_report": 0,
    "label": "Asset",
    "link_count": 0,
@@ -24,7 +25,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-26 18:18:34.516101",
+ "modified": "2026-12-26 18:34:50.365696",
  "modified_by": "Administrator",
  "module": "Assets",
  "name": "Assets",

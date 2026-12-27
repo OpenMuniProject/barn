@@ -1,7 +1,7 @@
 {
  "charts": [],
  "content": "[]",
- "creation": "2026-12-26 18:18:34.530010",
+ "creation": "2026-12-26 18:34:50.385958",
  "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
@@ -15,6 +15,7 @@
  "links": [
   {
    "hidden": 0,
+   "icon": "truck",
    "is_query_report": 0,
    "label": "Equipment",
    "link_count": 0,
@@ -25,6 +26,7 @@
   },
   {
    "hidden": 0,
+   "icon": "wrench",
    "is_query_report": 0,
    "label": "Equipment Service Log",
    "link_count": 0,
@@ -35,6 +37,7 @@
   },
   {
    "hidden": 0,
+   "icon": "fuel",
    "is_query_report": 0,
    "label": "Fuel Log",
    "link_count": 0,
@@ -44,7 +47,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-26 18:18:34.530010",
+ "modified": "2026-12-26 18:34:50.385958",
  "modified_by": "Administrator",
  "module": "Equipment",
  "name": "Fleet",

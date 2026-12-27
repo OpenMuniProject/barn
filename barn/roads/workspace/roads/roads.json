@@ -1,12 +1,12 @@
 {
  "charts": [],
  "content": "[]",
- "creation": "2026-12-26 18:18:34.496649",
+ "creation": "2026-12-26 18:34:50.339335",
  "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
  "hide_custom": 0,
- "icon": "map",
+ "icon": "route",
  "idx": 0,
  "indicator_color": "green",
  "is_hidden": 0,
@@ -15,6 +15,7 @@
  "links": [
   {
    "hidden": 0,
+   "icon": "route",
    "is_query_report": 0,
    "label": "Road",
    "link_count": 0,
@@ -25,6 +26,7 @@
   },
   {
    "hidden": 0,
+   "icon": "signpost",
    "is_query_report": 0,
    "label": "Road Segment",
    "link_count": 0,
@@ -34,7 +36,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-26 18:18:34.496649",
+ "modified": "2026-12-26 18:34:50.339335",
  "modified_by": "Administrator",
  "module": "Roads",
  "name": "Roads",

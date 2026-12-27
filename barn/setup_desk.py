@@ -3,17 +3,30 @@ import pathlib
 
 import frappe
 
-# (workspace label, module def, icon, doctype links)
+# (workspace label, module def, workspace icon, [(doctype, link icon)])
+# Icon names are verified against frappe/public/icons (module-icons.svg,
+# lucide.svg); plain names, no "-soft" suffix, which only some icons carry.
 # "Fleet" workspace maps to the Equipment module (workspace label can't
 # collide with DocType routes).
 WORKSPACES = [
-    ("Roads", "Roads", "map", ["Road", "Road Segment"]),
-    ("Assets", "Assets", "package", ["Asset"]),
-    ("Fleet", "Equipment", "truck", ["Equipment", "Equipment Service Log", "Fuel Log"]),
-    ("Workers", "Workers", "users", ["Highway Worker", "Crew", "Worker Schedule"]),
-    ("Maintenance", "Maintenance", "wrench", ["Maintenance Schedule", "Maintenance Visit", "Inspection"]),
-    ("Work", "Work", "clipboard-list", ["Work Request", "Work Order", "Work Plan"]),
-    ("Finances", "Finances", "dollar-sign", ["Grant", "Purchase", "Expense"]),
+    ("Roads", "Roads", "route", [("Road", "route"), ("Road Segment", "signpost")]),
+    ("Assets", "Assets", "package", [("Asset", "package")]),
+    ("Fleet", "Equipment", "truck", [
+        ("Equipment", "truck"), ("Equipment Service Log", "wrench"), ("Fuel Log", "fuel"),
+    ]),
+    ("Workers", "Workers", "users", [
+        ("Highway Worker", "user"), ("Crew", "users"), ("Worker Schedule", "calendar-days"),
+    ]),
+    ("Maintenance", "Maintenance", "wrench", [
+        ("Maintenance Schedule", "calendar-clock"), ("Maintenance Visit", "calendar-check"),
+        ("Inspection", "clipboard-check"),
+    ]),
+    ("Work", "Work", "clipboard-list", [
+        ("Work Request", "inbox"), ("Work Order", "clipboard-list"), ("Work Plan", "calendar-range"),
+    ]),
+    ("Finances", "Finances", "dollar-sign", [
+        ("Grant", "badge-dollar-sign"), ("Purchase", "shopping-cart"), ("Expense", "receipt"),
+    ]),
 ]
 
 
@@ -23,17 +36,19 @@ def setup_desk():
     if frappe.db.exists("Module Def", "Barn") and not frappe.db.exists("Workspace", "Barn"):
         frappe.delete_doc("Module Def", "Barn", ignore_permissions=True, force=True)
 
-    for label, module, icon, doctypes in WORKSPACES:
-        if not frappe.db.exists("Workspace", label):
-            frappe.get_doc({
-                "doctype": "Workspace", "label": label, "title": label, "module": module,
-                "icon": icon, "standard": 1,
-                "links": [{"link_type": "DocType", "link_to": d, "label": d} for d in doctypes],
-            }).insert(ignore_permissions=True)
+    for label, module, icon, links in WORKSPACES:
+        if frappe.db.exists("Workspace", label):
+            frappe.delete_doc("Workspace", label, ignore_permissions=True, force=True)
+        frappe.get_doc({
+            "doctype": "Workspace", "label": label, "title": label, "module": module,
+            "icon": icon, "standard": 1,
+            "links": [{"link_type": "DocType", "link_to": d, "label": d, "icon": i}
+                      for d, i in links],
+        }).insert(ignore_permissions=True)
 
     dock_items = [
-        {"link_type": "Workspace", "link_to": label, "icon": icon + "-soft", "title": label}
-        for label, _module, icon, _dts in WORKSPACES
+        {"link_type": "Workspace", "link_to": label, "icon": icon, "title": label}
+        for label, _module, icon, _links in WORKSPACES
     ]
     if frappe.db.exists("Dock", "barn"):
         frappe.delete_doc("Dock", "barn", ignore_permissions=True, force=True)

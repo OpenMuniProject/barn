@@ -1,7 +1,7 @@
 {
  "charts": [],
  "content": "[]",
- "creation": "2026-12-26 18:18:34.574838",
+ "creation": "2026-12-26 18:34:50.443257",
  "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
@@ -15,6 +15,7 @@
  "links": [
   {
    "hidden": 0,
+   "icon": "inbox",
    "is_query_report": 0,
    "label": "Work Request",
    "link_count": 0,
@@ -25,6 +26,7 @@
   },
   {
    "hidden": 0,
+   "icon": "clipboard-list",
    "is_query_report": 0,
    "label": "Work Order",
    "link_count": 0,
@@ -35,6 +37,7 @@
   },
   {
    "hidden": 0,
+   "icon": "calendar-range",
    "is_query_report": 0,
    "label": "Work Plan",
    "link_count": 0,
@@ -44,7 +47,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-26 18:18:34.574838",
+ "modified": "2026-12-26 18:34:50.443257",
  "modified_by": "Administrator",
  "module": "Work",
  "name": "Work",
